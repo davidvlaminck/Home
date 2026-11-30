@@ -3,16 +3,17 @@ flowchart LR
         awv_generic["AWVGeneric"]
         rsa["RSA"]
         arango_db["ArangoDB"]
+        rsa_health["RSA_Health"]
         postgis["PostGIS"]
         arango_db_to_postgis["ArangoDB to PostGIS"]
     end
     subgraph cluster_1 [ ]
         model["OTLMOW-Model"]
-        visuals["OTLMOW-Visuals"]
-        otl-wizard["OTLMOW-GUI"]
         otl_dotnotation_maker["OTL_DotnotationMaker (Ruben)"]
-        modelbuilder["OTLMOW-ModelBuilder"]
+        otl-wizard["OTLMOW-GUI"]
         converter["OTLMOW-Converter"]
+        visuals["OTLMOW-Visuals"]
+        modelbuilder["OTLMOW-ModelBuilder"]
         template["OTLMOW-Template"]
     end
 
@@ -22,6 +23,9 @@ flowchart LR
     rsa -->|vendors| awv_generic
     rsa -->|uses| arango_db
     rsa -->|uses| postgis
+    rsa_health -->|orchestrates| rsa
+    rsa_health -->|orchestrates| arango_db
+    rsa_health -->|orchestrates| postgis
     arango_db -->|vendors| awv_generic
     arango_db_to_postgis -->|uses| arango_db
     modelbuilder -->|generates| model
@@ -38,6 +42,7 @@ flowchart LR
 
     click awv_generic "https://github.com/AWV-AIM-BIM/AWVGeneric" _blank
     click rsa "https://github.com/davidvlaminck/RSA" _blank
+    click rsa_health "https://github.com/davidvlaminck/RSA_Health" _blank
     click arango_db "https://github.com/davidvlaminck/InfraDbToArangoDb" _blank
     click arango_db_to_postgis "https://github.com/davidvlaminck/ArangoDbToPostGIS" _blank
     click postgis "https://github.com/davidvlaminck/AWVInfraPostGISSyncer" _blank

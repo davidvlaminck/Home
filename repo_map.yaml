@@ -33,6 +33,26 @@ repos:
       - repo: postgis
         type: uses
 
+  - id: rsa_health
+    name: RSA_Health
+    url: git@github.com:davidvlaminck/RSA_Health.git
+    path: ../RSA_Health
+    description: Ochestrator for the RSA flow and provides health, logging, ...
+    language: Python
+    status: active
+    deployable: false
+    code_quality: false
+    labels:
+      - backend
+
+    depends_on:
+      - repo: rsa
+        type: orchestrates
+      - repo: arango_db
+        type: orchestrates
+      - repo: postgis
+        type: orchestrates
+
   - id: arango_db
     name: ArangoDB
     url: git@github.com:davidvlaminck/InfraDbToArangoDb.git
